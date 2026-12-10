@@ -1,0 +1,1256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Baba's Pizza | Antigua</title>
+  <style>
+    :root {
+      --green-dark: #14532d;
+      --green-main: #16a34a;
+      --green-bright: #22c55e;
+      --green-light: #86efac;
+      --green-pale: #dcfce7;
+      --yellow-gold: #facc15;
+      --yellow-bright: #fde047;
+      --red-alert: #dc2626;
+      --red-bright: #ef4444;
+      --bg-dark: #0c1410;
+      --card-bg: rgba(20, 34, 27, 0.92);
+      --text-main: #ffffff;
+      --text-muted: #d1fae5;
+      --border-color: #1f3b2c;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: radial-gradient(circle at top, #173826 0%, #0c1410 60%, #080e0b 100%);
+      color: var(--text-main);
+      line-height: 1.5;
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Main Content Container */
+    .container {
+      position: relative;
+      z-index: 2;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 16px;
+      transition: max-width 0.25s ease;
+    }
+
+    /* step 1 Device Selector Modal (Appears on load, closes once picked) */
+    .device-modal-overlay {
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(6, 12, 9, 0.92);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      padding: 20px;
+    }
+    .device-modal-box {
+      background: linear-gradient(145deg, #162b20, #0f1d16);
+      border: 3px solid var(--yellow-gold);
+      border-radius: 22px;
+      padding: 28px 24px;
+      max-width: 430px;
+      width: 100%;
+      text-align: center;
+      color: #fff;
+      box-shadow: 0 14px 40px rgba(250, 204, 21, 0.28);
+    }
+    .device-modal-box h3 {
+      margin-bottom: 10px;
+      font-size: 1.55rem;
+      color: var(--yellow-gold);
+    }
+    .device-modal-box p {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+    }
+    .device-btn-group {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 20px;
+    }
+    .device-choice-btn {
+      background: linear-gradient(135deg, #15803d, #22c55e);
+      color: white;
+      border: 2px solid var(--yellow-gold);
+      padding: 15px;
+      border-radius: 14px;
+      font-size: 1.15rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.2s, background 0.2s;
+      box-shadow: 0 4px 15px rgba(22, 163, 74, 0.35);
+    }
+      * Step 2: Owner Raj Vir Singh Greeting Popup */
+    .owner-greet-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 22, 7, 0.9);
+      z-index: 10001;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .owner-greet-modal.active { display: flex; }
+    .greet-card {
+      background: linear-gradient(145deg, #1b5e20 0%, #103a14 100%);
+      border: 3px solid #fbc02d;
+      border-radius: 20px;
+      padding: 26px 22px;
+      max-width: 440px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 14px 36px rgba(0,0,0,0.8);
+      animation: popIn 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.82) translateY(20px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    /* Animated Chef / Owner Character */
+    .chef-stage {
+      position: relative;
+      width: 115px;
+      height: 115px;
+      margin: 0 auto 12px;
+      background: #fffdf7;
+      border: 4px solid #fbc02d;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3.6rem;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.4);
+    }
+    .waving-hand {
+      position: absolute;
+      bottom: 4px;
+      right: -6px;
+      font-size: 2rem;
+      transform-origin: 70% 70%;
+      animation: waveHello 1.2s infinite ease-in-out;
+    }
+    @keyframes waveHello {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(22deg); }
+      50% { transform: rotate(-10deg); }
+      75% { transform: rotate(20deg); }
+    }
+
+    .greet-badge {
+      display: inline-block;
+      background: #fbc02d;
+      color: #0d3311;
+      font-weight: bold;
+      font-size: 0.8rem;
+      padding: 3px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .greet-card h2 {
+      color: #fff;
+      font-size: 1.5rem;
+      margin-bottom: 8px;
+    }
+    .speech-bubble {
+      background: #fffdf7;
+      color: #0d3311;
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-size: 0.98rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+      position: relative;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    }
+    .enter-menu-btn {
+      background: #fbc02d;
+      color: #0d3311;
+      border: 2px solid #fff;
+      padding: 12px 24px;
+      border-radius: 12px;
+      font-size: 1.05rem;
+      font-weight: bold;
+      cursor: pointer;
+      width: 100%;
+    }
+    .enter-menu-btn:hover {
+      background: #fff;
+      color: #1b5e20;
+    }
+    .device-choice-btn:hover {
+      background: linear-gradient(135deg, #facc15, #fde047);
+      color: #052e16;
+      transform: scale(1.03);
+      box-shadow: 0 6px 20px rgba(250, 204, 21, 0.5);
+    }
+
+    /* Forced View Modes */
+    body.view-phone .container {
+      max-width: 440px !important;
+      font-size: 16px;
+    }
+    body.view-phone .menu-grid {
+      grid-template-columns: 1fr !important;
+    }
+    body.view-phone .action-buttons {
+      flex-direction: column;
+    }
+
+    body.view-tablet .container {
+      max-width: 820px !important;
+      font-size: 17px;
+    }
+    body.view-tablet .menu-grid {
+      grid-template-columns: repeat(2, 1fr) !important;
+    }
+
+    body.view-laptop .container {
+      max-width: 1200px !important;
+    }
+    body.view-laptop .menu-grid {
+      grid-template-columns: repeat(3, 1fr) !important;
+    }
+
+    /* Status Pill */
+    .status-banner {
+      text-align: center;
+      background: linear-gradient(90deg, #14532d, #166534);
+      border: 2px solid var(--yellow-gold);
+      color: var(--green-pale);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 15px rgba(250, 204, 21, 0.2);
+    }
+
+    /* Hero Header */
+    header.hero {
+      text-align: center;
+      background: linear-gradient(145deg, rgba(24, 53, 38, 0.92) 0%, rgba(17, 34, 25, 0.92) 60%, rgba(22, 46, 33, 0.92) 100%);
+      border: 2px solid var(--yellow-gold);
+      border-radius: 20px;
+      padding: 26px 18px;
+      margin-bottom: 20px;
+      box-shadow: 0 10px 30px rgba(22, 163, 74, 0.25);
+    }
+    .logo-img {
+      width: 112px;
+      height: 112px;
+      object-fit: contain;
+      border-radius: 50%;
+      margin-bottom: 10px;
+      background: #0f1f17;
+      padding: 4px;
+      border: 4px solid var(--yellow-gold);
+      box-shadow: 0 0 25px rgba(250, 204, 21, 0.65);
+    }
+    .badge-loc {
+      display: inline-block;
+      background: linear-gradient(90deg, var(--yellow-gold), #4ade80);
+      color: #052e16;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+    header.hero h1 {
+      font-size: 2.4rem;
+      letter-spacing: 1.5px;
+      margin-bottom: 8px;
+      background: linear-gradient(90deg, var(--yellow-bright), #4ade80, var(--yellow-gold));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    header.hero p {
+      color: var(--green-pale);
+      max-width: 650px;
+      margin: 0 auto 18px;
+    }
+
+    /* Action Buttons */
+    .action-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: linear-gradient(135deg, #15803d, #22c55e);
+      color: #fff;
+      text-decoration: none;
+      border: 2px solid var(--yellow-gold);
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.2s, background 0.2s;
+      box-shadow: 0 4px 12px rgba(34, 197, 94, 0.3);
+    }
+    .btn:hover {
+      background: linear-gradient(135deg, var(--yellow-gold), var(--yellow-bright));
+      color: #052e16;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(250, 204, 21, 0.45);
+    }
+    .btn-yellow {
+      background: linear-gradient(135deg, #eab308, #facc15);
+      color: #052e16;
+      border: 2px solid #4ade80;
+    }
+    .btn-yellow:hover {
+      background: linear-gradient(135deg, #16a34a, #22c55e);
+      color: #fff;
+    }
+    .btn-secondary {
+      background: #14291e;
+      border: 2px solid #22c55e;
+      color: var(--yellow-bright);
+      box-shadow: 0 4px 12px rgba(20, 83, 45, 0.3);
+    }
+    .btn-secondary:hover {
+      background: #1b3829;
+      color: #ffffff;
+    }
+
+    /* HIGH-VISIBILITY PRANK CALL WARNING BANNER */
+    @keyframes warningPulse {
+      0%, 100% {
+        box-shadow: 0 0 15px rgba(239, 68, 68, 0.65), 0 0 25px rgba(250, 204, 21, 0.4);
+        transform: scale(1);
+      }
+      50% {
+        box-shadow: 0 0 28px rgba(239, 68, 68, 0.95), 0 0 38px rgba(250, 204, 21, 0.75);
+        transform: scale(1.015);
+      }
+    }
+
+    .caller-warning {
+      background: linear-gradient(135deg, #991b1b, #dc2626, #b91c1c);
+      border: 3px solid var(--yellow-bright);
+      color: #ffffff;
+      padding: 16px 18px;
+      border-radius: 16px;
+      font-size: 1.05rem;
+      font-weight: 900;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      animation: warningPulse 2s infinite ease-in-out;
+      margin: 8px auto 0;
+      max-width: 720px;
+    }
+    .caller-warning .warn-sub {
+      display: block;
+      margin-top: 4px;
+      font-size: 0.92rem;
+      color: var(--yellow-bright);
+      text-transform: none;
+      font-weight: 800;
+    }
+
+    /* Section Navigation Bar */
+    .cat-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin: 18px 0;
+      position: sticky;
+      top: 8px;
+      z-index: 1000;
+      background: rgba(14, 26, 20, 0.95);
+      backdrop-filter: blur(8px);
+      padding: 10px;
+      border-radius: 16px;
+      border: 2px solid var(--yellow-gold);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.55);
+    }
+    .cat-nav a {
+      background: #173023;
+      color: var(--yellow-bright);
+      text-decoration: none;
+      padding: 8px 15px;
+      border-radius: 999px;
+      border: 1px solid #22c55e;
+      font-size: 0.9rem;
+      font-weight: 700;
+      transition: transform 0.15s, background 0.2s, color 0.2s;
+    }
+    .cat-nav a:hover {
+      background: linear-gradient(135deg, var(--yellow-gold), #4ade80);
+      color: #052e16;
+      border-color: var(--yellow-bright);
+      transform: translateY(-1px);
+    }
+
+    /* Special Banner */
+    .special-box {
+      background: linear-gradient(135deg, #14532d, #15803d, #854d0e);
+      border: 3px solid var(--yellow-gold);
+      border-radius: 18px;
+      padding: 20px;
+      text-align: center;
+      margin-bottom: 26px;
+      box-shadow: 0 8px 25px rgba(250, 204, 21, 0.28);
+    }
+    .special-box h2 {
+      color: var(--yellow-bright);
+      font-size: 1.4rem;
+      margin-bottom: 6px;
+      text-shadow: 0 2px 6px rgba(0,0,0,0.45);
+    }
+    .special-box p {
+      color: #ffffff;
+      font-size: 1rem;
+    }
+
+    /* Section Headings */
+    section.menu-section {
+      margin-bottom: 34px;
+      scroll-margin-top: 75px;
+    }
+    .section-header {
+      margin-bottom: 16px;
+      padding: 12px 16px;
+      border-radius: 14px;
+      background: linear-gradient(90deg, rgba(22, 163, 74, 0.4), rgba(250, 204, 21, 0.2), transparent);
+      border-left: 6px solid var(--yellow-gold);
+    }
+    .section-header h2 {
+      font-size: 1.55rem;
+      color: var(--yellow-bright);
+    }
+    .section-header p {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    /* Menu Grid */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+    .menu-card {
+      background: linear-gradient(160deg, rgba(22, 41, 31, 0.9), rgba(17, 31, 24, 0.9));
+      border: 1px solid #244735;
+      border-top: 4px solid var(--green-bright);
+      border-radius: 16px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.18s, border-color 0.2s, box-shadow 0.2s;
+    }
+    .menu-card:nth-child(even) {
+      border-top-color: var(--yellow-gold);
+    }
+    .menu-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--yellow-gold);
+      box-shadow: 0 8px 22px rgba(250, 204, 21, 0.2);
+    }
+    .menu-card h3 {
+      font-size: 1.18rem;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: #ffffff;
+    }
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .tag {
+      font-size: 0.75rem;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(250, 204, 21, 0.15);
+      border: 1px solid var(--yellow-gold);
+      color: var(--yellow-bright);
+      font-weight: 700;
+    }
+    .menu-card p.desc {
+      color: #bbf7d0;
+      font-size: 0.92rem;
+      margin-bottom: 14px;
+    }
+    .price-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      border-top: 1px solid #224231;
+      padding-top: 12px;
+      font-size: 0.92rem;
+    }
+    .price-pill {
+      background: #0c1711;
+      padding: 5px 11px;
+      border-radius: 10px;
+      border: 1px solid #2f5e45;
+      font-weight: 600;
+      color: var(--green-pale);
+    }
+    .price {
+      color: var(--yellow-bright);
+      font-weight: 900;
+    }
+
+    /* Location & Hours */
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+    }
+    .info-card {
+      background: linear-gradient(145deg, rgba(22, 41, 31, 0.92), rgba(17, 31, 24, 0.92));
+      border: 2px solid #244735;
+      border-top: 4px solid var(--yellow-gold);
+      border-radius: 16px;
+      padding: 20px;
+    }
+    .info-card h3 {
+      margin-bottom: 10px;
+      color: var(--yellow-bright);
+      font-size: 1.2rem;
+    }
+    .info-card p, .info-card li {
+      color: var(--green-pale);
+      font-size: 0.94rem;
+      margin-bottom: 8px;
+    }
+    .info-card ul {
+      list-style: none;
+    }
+    .location-warning-box {
+      background: linear-gradient(135deg, #991b1b, #dc2626);
+      border: 2px solid var(--yellow-bright);
+      color: #ffffff;
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 0.92rem;
+      font-weight: 800;
+      margin-top: 12px;
+    }
+
+    /* Footer & Owner Tools */
+    footer {
+      text-align: center;
+      padding: 26px 12px;
+      border-top: 2px solid #1f3b2c;
+      margin-top: 24px;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+    .owner-controls {
+      margin-top: 12px;
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .editable-active [contenteditable="true"] {
+      outline: 2px dashed var(--yellow-gold);
+      padding: 2px 4px;
+      border-radius: 4px;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(5, 12, 8, 0.88);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 9000;
+      padding: 16px;
+    }
+    .modal-box {
+      background: #14241c;
+      border: 3px solid var(--yellow-gold);
+      border-radius: 16px;
+      padding: 22px;
+      max-width: 430px;
+      width: 100%;
+    }
+    .modal-box h3 {
+      margin-bottom: 10px;
+      color: var(--yellow-bright);
+    }
+    .modal-warning-highlight {
+      background: #991b1b;
+      border: 2px solid var(--yellow-bright);
+      color: #ffffff;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 0.92rem;
+      margin-bottom: 10px;
+    }
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    input[type="password"] {
+      width: 100%;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid var(--yellow-gold);
+      background: #0c1711;
+      color: #fff;
+      margin-top: 8px;
+    }
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: linear-gradient(90deg, #15803d, var(--yellow-gold));
+      color: #052e16;
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-weight: 800;
+      display: none;
+      z-index: 9500;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.5);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Device Selection Popup (Asks on load, closes once picked) -->
+  <div id="deviceModal" class="device-modal-overlay">
+    <div class="device-modal-box">
+      <h3>🍕 Welcome to Baba's Pizza!</h3>
+      <p>Which device are you using so we can adjust the screen to fit best?</p>
+      <div class="device-btn-group">
+        <button class="device-choice-btn" onclick="setDeviceView('phone')">📱 Phone</button>
+        <button class="device-choice-btn" onclick="setDeviceView('tablet')">📟 Tablet / iPad</button>
+        <button class="device-choice-btn" onclick="setDeviceView('laptop')">💻 Laptop / Computer</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div id="kitchenStatus" class="status-banner">🟢 Checking Antigua Kitchen Hours...</div>
+
+    <header class="hero">
+      <img src="logo.png" alt="Baba's Pizza Logo" class="logo-img" onerror="this.style.display='none'" />
+      <div class="badge-loc">🇦🇬 PIGGOTTS, SAINT JOHN'S • ANTIGUA</div>
+      <h1 class="editable">BABA'S PIZZA</h1>
+      <p class="editable">Hot, crispy thin-crust pizzas, juicy burgers, creamy pasta, and island favorites made fresh to order.</p>
+
+      <div class="action-buttons">
+        <button class="btn" onclick="openCallModal()">📞 Call to Order</button>
+        <a class="btn btn-yellow" href="https://www.allmart.ag" target="_blank" rel="noopener">🛵 Order on AllMart</a>
+        <button class="btn btn-secondary" onclick="shareMenu()">📲 Share Menu</button>
+      </div>
+
+      <div class="caller-warning">
+        🚨 STRICT WARNING: CALLER ID IS ACTIVE! 🚨
+        <span class="warn-sub">Prank calls are strictly prohibited, logged automatically, and WILL RESULT IN A FINE.</span>
+      </div>
+    </header>
+
+    <!-- Section Names Navigation -->
+    <nav class="cat-nav">
+      <a href="#pizzas">🍕 Pizzas</a>
+      <a href="#burgers">🍔 Burgers</a>
+      <a href="#pasta">🍝 Pasta</a>
+      <a href="#wings">🍗 Wings & Seafood</a>
+      <a href="#location">📍 Hours & Location</a>
+    </nav>
+
+    <div class="special-box">
+      <h2 class="editable">🔥 TUESDAY SPECIAL: FREE 8" CHEESE PIZZA! 🔥</h2>
+      <p class="editable">Order any <strong>Large Pizza</strong> on Tuesdays and get a <strong>FREE 8-inch Cheese Pizza</strong>!</p>
+    </div>
+
+    <!-- PIZZAS -->
+    <section id="pizzas" class="menu-section">
+      <div class="section-header">
+        <h2>🍕 Thin-Crust Pizzas</h2>
+        <p>Sizes: 8" • 14" • 16" • 18" (where available) — Prices in XCD</p>
+      </div>
+      <div class="menu-grid">
+        <div class="menu-card">
+          <div>
+            <h3>🧀 <span class="editable">Cheese</span></h3>
+            <div class="tags"><span class="tag">🥬 Vegetarian</span><span class="tag">18" Available</span></div>
+            <p class="desc editable">Rich tomato sauce topped with melted mozzarella.</p>
+          </div>
+          <div class="price-list editable">
+            <span class="price-pill">8": <span class="price">$15</span></span>
+            <span class="price-pill">14": <span class="price">$35</span></span>
+            <span class="price-pill">16": <span class="price">$49</span></span>
+            <span class="price-pill">18": <span class="price">$68</span></span>
+          </div>
+        </div>
+
+        <div class="menu-card">
+          <div>
+            <h3>🍕 <span class="editable">Pepperoni</span></h3>
+            <div class="tags"><span class="tag">18" Available</span></div>
+            <p class="desc editable">Crispy pepperoni slices and extra mozzarella.</p>
+          </div>
+          <div class="price-list editable">
+            <span class="price-pill">8": <span class="price">$17</span></span>
+            <span class="price-pill">14": <span class="price">$39</span></span>
+            <span class="price-pill">16": <span class="price">$54</span></span>
+            <span class="price-pill">18": <span class="price">$74</span></span>
+          </div>
+        </div>
+
+        <div class="menu-card">
+          <div>
+            <h3>🫑 <span class="editable">Veggie</span></h3>
+            <div class="tags"><span class="tag">🥬 Vegetarian</span><span class="tag">18" Available</span></div>
+            <p class="desc editable">Bell peppers, onions, mushrooms, olives, and tomatoes.</p>
+          </div>
+          <div class="price-list editable">
+            <span class="price-pill">8": <span class="price">$25</span></span>
+            <span class="price-pill">14": <span class="price">$45</span></span>
+            <span class="price-pill">16": <span class="price">$65</span></span>
+            <span class="price-pill">18": <span class="price">$85</span></span>
+          </div>
+        </div>
+
+        <div class="menu-card">
+          <div>
+            <h3>🇺🇸 <span class="editable">Americano</span></h3>
+            <div class="tags"><span class="tag">18" Available</span></div>
+            <p class="desc editable">Classic American-style savory toppings with mozzarella.</p>
+          </div>
+          <div class="price-list editable">
+            <span class="price-pill">8": <span class="price">$25</span></span>
+            <span class="price-pill">14": <span class="price">$49</span></span>
+            <span class="price-pill">16": <span class="price">$69</span></span>
+            <span class="price-pill">18": <span class="price">$89</span></span>
+          </div>
+        </div>
+
+        <div class="menu-card">
+          <div>
+            <h3>🌮 <span class="editable">Mexican</span></h3>
+            <div class="tags"><span class="tag">18" Available</span></div>
+            <p class="desc editable">Savory seasoned toppings with sweet peppers, onions, and mozzarella.</p>
+          </div>
+          <div class="price-list editable">
+            <span class="price-pill">8": <span class="price">$25</span></span>
+            <span class="price-pill">14": <span class="price">$49</span></span>
+            <span class="price-pill">16": <span class="price">$69</span></span>
+            <span class="price-pill">18": <span class="price">$89</span></span>
+          </div>
+        </div>
+
+        <div class="menu-card">
+          <div>
+            <h3>🍗 <span class="editable">Chicken</span></h3>
+            <div class="tags"><span class="tag">18" Available</span></div>
+            <p class="desc editable">Seasoned chicken, mozzarella cheese, and house sauce.</p>
+          </div>
+          <div class="price-list editable">
+            <span class="price-pill">8": <span class="price">$23</span></span>
+            <span class="price-pill">14": <span class="price">$42</span></span>
+            <span class="price-pill">16": <span class="price">$60</span></span>
+            <span class="price-pill">18": <span class="price">$80</span></span>
+          </div>
+        </div>
+
+        <div class="menu-card">
+          <div>
+            <h3>🥩 <span class="editable">Meat Lovers</span></h3>
+            <div class="tags"><span class="tag">18" Available</span></div>
+            <p class="desc editable">Pepperoni, sausage, ham, seasoned beef, and cheese.</p>
+          </div>
+          <div class="price-list editable">
+            <span class="price-pill">8": <span class="price">$30</span></span>
+            <span class="price-pill">14": <span class="price">$55</span></span>
+            <span class="price-pill">16": <span class="price">$75</span></span>
+            <span class="price-pill">18": <span class="price">$99</span></span>
+          </div>
+        </div>
+
+        <div class="menu-card">
+          <div>
+            <h3>🦞 <span class="editable">Seafood</span></h3>
+            <div class="tags"><span class="tag">18" Available</span></div>
+            <p class="desc editable">Fresh island seafood, garlic herbs, and melted cheese.</p>
+          </div>
+          <div class="price-list editable">
+            <span class="price-pill">14": <span class="price">$55</span></span>
+            <span class="price-pill">16": <span class="price">$75</span></span>
+            <span class="price-pill">18": <span class="price">$99</span></span>
+          </div>
+        </div>
+
+        <div class="menu-card">
+          <div>
+            <h3>🍤 <span class="editable">Shrimp & Bacon</span></h3>
+            <div class="tags"><span class="tag">18" Available</span></div>
+            <p class="desc editable">Juicy shrimp paired with crispy bacon bits and mozzarella.</p>
+          </div>
+          <div class="price-list editable">
+            <span class="price-pill">8": <span class="price">$30</span></span>
+            <span class="price-pill">14": <span class="price">$55</span></span>
+            <span class="price-pill">16": <span class="price">$75</span></span>
+            <span class="price-pill">18": <span class="price">$99</span></span>
+          </div>
+        </div>
+
+        <div class="menu-card">
+          <div>
+            <h3>🍍 <span class="editable">Hawaiian</span></h3>
+            <p class="desc editable">Sweet golden pineapple chunks, savory ham, and mozzarella.</p>
+          </div>
+          <div class="price-list editable">
+            <span class="price-pill">8": <span class="price">$22</span></span>
+            <span class="price-pill">14": <span class="price">$45</span></span>
+            <span class="price-pill">16": <span class="price">$65</span></span>
+          </div>
+        </div>
+
+        <div class="menu-card">
+          <div>
+            <h3>🍗 <span class="editable">Chicken Tandoori</span></h3>
+            <p class="desc editable">Tandoori-seasoned chicken with mozzarella and house sauce.</p>
+          </div>
+          <div class="price-list editable">
+            <span class="price-pill">14": <span class="price">$52</span></span>
+            <span class="price-pill">16": <span class="price">$69</span></span>
+          </div>
+        </div>
+
+        <div class="menu-card">
+          <div>
+            <h3>🍛 <span class="editable">Chicken Tikka Masala</span></h3>
+            <p class="desc editable">Rich tikka masala seasoned chicken on crispy thin crust.</p>
+          </div>
+          <div class="price-list editable">
+            <span class="price-pill">14": <span class="price">$52</span></span>
+            <span class="price-pill">16": <span class="price">$69</span></span>
+          </div>
+        </div>
+
+        <div class="menu-card">
+          <div>
+            <h3>🧀 <span class="editable">Paneer Tikka Masala</span></h3>
+            <div class="tags"><span class="tag">🥬 Vegetarian</span></div>
+            <p class="desc editable">Marinated paneer cubes in rich tikka masala sauce.</p>
+          </div>
+          <div class="price-list editable">
+            <span class="price-pill">14": <span class="price">$52</span></span>
+            <span class="price-pill">16": <span class="price">$69</span></span>
+          </div>
+        </div>
+
+        <div class="menu-card">
+          <div>
+            <h3>⭐ <span class="editable">Baba's Special</span></h3>
+            <p class="desc editable">House specialty loaded with savory meats, veggies, and cheese.</p>
+          </div>
+          <div class="price-list editable">
+            <span class="price-pill">14": <span class="price">$49</span></span>
+            <span class="price-pill">16": <span class="price">$69</span></span>
+          </div>
+        </div>
+
+        <div class="menu-card">
+          <div>
+            <h3>🐟 <span class="editable">Tuna</span></h3>
+            <p class="desc editable">Seasoned tuna with onions, sweet peppers, and mozzarella.</p>
+          </div>
+          <div class="price-list editable">
+            <span class="price-pill">14": <span class="price">$49</span></span>
+            <span class="price-pill">16": <span class="price">$65</span></span>
+          </div>
+        </div>
+
+        <div class="menu-card">
+          <div>
+            <h3>🧀 <span class="editable">4 Cheese</span></h3>
+            <div class="tags"><span class="tag">🥬 Vegetarian</span></div>
+            <p class="desc editable">A rich blend of four melted cheeses on crispy thin crust.</p>
+          </div>
+          <div class="price-list editable">
+            <span class="price-pill">14": <span class="price">$49</span></span>
+            <span class="price-pill">16": <span class="price">$65</span></span>
+          </div>
+        </div>
+
+        <div class="menu-card">
+          <div>
+            <h3>👑 <span class="editable">Carlos</span></h3>
+            <p class="desc editable">Customer favorite specialty combination with rich toppings.</p>
+          </div>
+          <div class="price-list editable">
+            <span class="price-pill">14": <span class="price">$49</span></span>
+            <span class="price-pill">16": <span class="price">$65</span></span>
+          </div>
+        </div>
+
+        <div class="menu-card">
+          <div>
+            <h3>➕ <span class="editable">Extra Toppings</span></h3>
+            <p class="desc editable">Customize any pizza with extra cheese, veggies, or meats.</p>
+          </div>
+          <div class="price-list editable">
+            <span class="price-pill">8": <span class="price">$3</span></span>
+            <span class="price-pill">14": <span class="price">$5</span></span>
+            <span class="price-pill">16": <span class="price">$7</span></span>
+            <span class="price-pill">18": <span class="price">$9</span></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BURGERS -->
+    <section id="burgers" class="menu-section">
+      <div class="section-header">
+        <h2>🍔 Burgers</h2>
+        <p>Served hot on a toasted bun with seasoned fries — Prices in XCD</p>
+      </div>
+      <div class="menu-grid">
+        <div class="menu-card">
+          <div>
+            <h3>🍔 <span class="editable">Chicken Burger (with Fries)</span></h3>
+            <p class="desc editable">Crispy or grilled chicken fillet on a toasted bun with fries.</p>
+          </div>
+          <div class="price-list editable">
+            <span class="price-pill">Combo with Fries <span class="price">$20</span></span>
+          </div>
+        </div>
+
+        <div class="menu-card">
+          <div>
+            <h3>🥩 <span class="editable">Beef Burger (with Fries)</span></h3>
+            <p class="desc editable">Juicy seasoned beef patty on a toasted bun with fries.</p>
+          </div>
+          <div class="price-list editable">
+            <span class="price-pill">Combo with Fries <span class="price">$23</span></span>
+          </div>
+        </div>
+
+        <div class="menu-card">
+          <div>
+            <h3>🐠 <span class="editable">Fish Burger (with Fries)</span></h3>
+            <p class="desc editable">Golden crispy fish fillet on a toasted bun with seasoned fries.</p>
+          </div>
+          <div class="price-list editable">
+            <span class="price-pill">Combo with Fries <span class="price">$25</span></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PASTA -->
+    <section id="pasta" class="menu-section">
+      <div class="section-header">
+        <h2>🍝 Pasta</h2>
+        <p>Hearty pasta dishes made fresh to order — Prices in XCD</p>
+      </div>
+      <div class="menu-grid">
+        <div class="menu-card">
+          <div>
+            <h3>🍝 <span class="editable">Chicken Pasta</span></h3>
+            <p class="desc editable">Hearty pasta tossed with tender seasoned chicken and rich sauce.</p>
+          </div>
+          <div class="price-list editable">
+            <span class="price-pill">Full Order <span class="price">$35</span></span>
+          </div>
+        </div>
+
+        <div class="menu-card">
+          <div>
+            <h3>🍤 <span class="editable">Shrimp Pasta</span></h3>
+            <p class="desc editable">Flavorful pasta loaded with juicy seasoned shrimp and creamy sauce.</p>
+          </div>
+          <div class="price-list editable">
+            <span class="price-pill">Full Order <span class="price">$40</span></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WINGS & SEAFOOD -->
+    <section id="wings" class="menu-section">
+      <div class="section-header">
+        <h2>🍗 Wings & Seafood</h2>
+        <p>Hot & fresh off the grill and fryer — Prices in XCD</p>
+      </div>
+      <div class="menu-grid">
+        <div class="menu-card">
+          <div>
+            <h3>🍗 <span class="editable">Chicken Wings (No Fries)</span></h3>
+            <p class="desc editable">Crispy wings sold by the piece (Plain or BBQ glaze).</p>
+          </div>
+          <div class="price-list editable">
+            <span class="price-pill">5 pcs: <span class="price">$11</span></span>
+            <span class="price-pill">7 pcs: <span class="price">$15</span></span>
+            <span class="price-pill">9 pcs: <span class="price">$20</span></span>
+          </div>
+        </div>
+
+        <div class="menu-card">
+          <div>
+            <h3>🍖 <span class="editable">Chicken Wings (with fries & BBQ)</span></h3>
+            <p class="desc editable">Crispy plain or BBQ glazed wings served with golden fries.</p>
+          </div>
+          <div class="price-list editable">
+            <span class="price-pill">5 pcs: <span class="price">$16</span></span>
+            <span class="price-pill">7 pcs: <span class="price">$24</span></span>
+            <span class="price-pill">9 pcs: <span class="price">$30</span></span>
+          </div>
+        </div>
+
+        <div class="menu-card">
+          <div>
+            <h3>🍟 <span class="editable">Chicken & Fries</span></h3>
+            <p class="desc editable">Crispy seasoned fried chicken served with golden fries.</p>
+          </div>
+          <div class="price-list editable">
+            <span class="price-pill">5 pcs: <span class="price">$17</span></span>
+            <span class="price-pill">7 pcs: <span class="price">$22</span></span>
+            <span class="price-pill">9 pcs: <span class="price">$27</span></span>
+          </div>
+        </div>
+
+        <div class="menu-card">
+          <div>
+            <h3>🐠 <span class="editable">Fish & Chips</span></h3>
+            <p class="desc editable">Golden fried fish fillet served with seasoned french fries.</p>
+          </div>
+          <div class="price-list editable">
+            <span class="price-pill">Full Order <span class="price">$25</span></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LOCATION & HOURS -->
+    <section id="location" class="menu-section">
+      <div class="section-header">
+        <h2>📍 Location & Hours</h2>
+      </div>
+      <div class="info-grid">
+        <div class="info-card">
+          <h3>📍 Location & Ordering</h3>
+          <p><strong>Address:</strong> Sir George Walter Highway (Airport Road), Piggotts, Saint John's, Antigua</p>
+          <p><strong>Landmark:</strong> ⛽ Right by Dee's Gas Station</p>
+          <div class="action-buttons" style="justify-content: flex-start; margin-top: 12px;">
+            <a class="btn btn-secondary" href="https://maps.google.com/?q=Baba's+Pizza+Piggotts+Antigua" target="_blank" rel="noopener">🗺 Get Directions</a>
+            <a class="btn btn-yellow" href="https://www.allmart.ag" target="_blank" rel="noopener">🛵 Order on AllMart</a>
+            <button class="btn" onclick="openCallModal()">📞 Unlock Order Phone Number</button>
+          </div>
+          <div class="location-warning-box">
+            🚨 CALLER ID MONITORED: Prank calls are strictly prohibited and WILL RESULT IN A FINE!
+          </div>
+        </div>
+
+        <div class="info-card">
+          <h3>🕒 Kitchen Hours & Ordering Info</h3>
+          <ul>
+            <li><strong>Monday – Thursday:</strong> 11:00 AM – 10:00 PM</li>
+            <li><strong>Friday – Saturday:</strong> 11:00 AM – 10:00 PM</li>
+            <li><strong>Sunday:</strong> 2:00 PM – 10:00 PM</li>
+          </ul>
+          <p>🔥 <strong>Made Fresh to Order:</strong> Approx. 15–25 mins for pickup.</p>
+          <p>⏰ <strong>Last Call for Orders:</strong> Place pickup and AllMart delivery orders at least 20 minutes before closing.</p>
+          <p>💵 <strong>Pricing & Specials:</strong> All prices in XCD. Tuesday Special runs all day Tuesday!</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <p>© 2026 Baba's Pizza Antigua. All rights reserved.</p>
+      <div class="owner-controls">
+        <button class="btn btn-secondary" onclick="openOwnerModal()">🔒 Owner Edit Mode</button>
+        <button class="btn btn-yellow" id="downloadBtn" style="display:none;" onclick="downloadUpdatedHTML()">💾 Download Updated File</button>
+      </div>
+      <p id="editNotice" style="display:none; color: var(--yellow-bright); margin-top:8px;">✏ Edit Mode Unlocked! Tap any outlined text to edit.</p>
+    </footer>
+  </div>
+
+  <!-- Call Confirmation Modal -->
+  <div id="callModal" class="modal-backdrop">
+    <div class="modal-box">
+      <h3>📞 Confirm Real Food Order</h3>
+      <div class="modal-warning-highlight">
+        🚨 CALLER ID IS ACTIVE: Prank calls are strictly prohibited and WILL RESULT IN A FINE!
+      </div>
+      <label style="display:flex; align-items:flex-start; gap:8px; margin-top:14px; font-size:0.95rem; font-weight:700; cursor:pointer;">
+        <input type="checkbox" id="confirmOrderCheck" onchange="toggleCallBtn()" style="margin-top:4px;" />
+        <span>I confirm I am placing a real food order for pickup or delivery.</span>
+      </label>
+      <div class="modal-actions">
+        <button class="btn btn-secondary" onclick="closeModal('callModal')">Cancel</button>
+        <a id="realCallLink" href="tel:+12685629757" class="btn" style="pointer-events:none; opacity:0.4;">📞 Call (268) 562-9757</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Owner Access Modal -->
+  <div id="ownerModal" class="modal-backdrop">
+    <div class="modal-box">
+      <h3>🔒 Owner Edit Access</h3>
+      <p style="color:#d1fae5; font-size:0.9rem;">Enter the owner password to edit menu items or prices.</p>
+      <input type="password" id="ownerPassInput" placeholder="Enter password..." />
+      <p id="passError" style="color:var(--yellow-bright); font-size:0.85rem; display:none; margin-top:6px;">Incorrect password. Try again.</p>
+      <div class="modal-actions">
+        <button class="btn btn-secondary" onclick="closeModal('ownerModal')">Cancel</button>
+        <button class="btn" onclick="unlockOwnerMode()">Unlock</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast">Link copied! Ready to paste & share 🍕</div>
+
+  <script>
+    // Device Selection Logic (Always shows on page open, then closes once picked)
+    function setDeviceView(device) {
+      document.body.classList.remove('view-phone', 'view-tablet', 'view-laptop');
+      document.body.classList.add('view-' + device);
+      const modal = document.getElementById('deviceModal');
+      if (modal) modal.style.display = 'none';
+    }
+
+    window.addEventListener('DOMContentLoaded', function() {
+      const modal = document.getElementById('deviceModal');
+      if (modal) modal.style.display = 'flex';
+      updateKitchenHours();
+    });
+
+    // Antigua Kitchen Hours (AST / UTC-4)
+    function updateKitchenHours() {
+      const statusEl = document.getElementById('kitchenStatus');
+      try {
+        const now = new Date();
+        const astString = now.toLocaleString("en-US", { timeZone: "America/Antigua" });
+        const astDate = new Date(astString);
+        const day = astDate.getDay(); // 0 = Sun
+        const hour = astDate.getHours() + astDate.getMinutes() / 60;
+
+        let isOpen = false;
+        if (day === 0) {
+          isOpen = hour >= 14 && hour < 22;
+        } else {
+          isOpen = hour >= 11 && hour < 22;
+        }
+
+        if (isOpen) {
+          statusEl.textContent = "🟢 OPEN NOW in Piggotts, Antigua • Closes at 10:00 PM";
+        } else {
+          statusEl.textContent = day === 0
+            ? "🟡 CURRENTLY CLOSED • Opens Sunday at 2:00 PM AST"
+            : "🟡 CURRENTLY CLOSED • Opens at 11:00 AM AST";
+        }
+      } catch (e) {
+        statusEl.textContent = "🟢 Baba's Pizza Antigua • Open Daily until 10:00 PM";
+      }
+    }
+
+    // Call Modal
+    function openCallModal() {
+      document.getElementById('callModal').style.display = 'flex';
+    }
+    function closeModal(id) {
+      document.getElementById(id).style.display = 'none';
+    }
+    function toggleCallBtn() {
+      const checked = document.getElementById('confirmOrderCheck').checked;
+      const link = document.getElementById('realCallLink');
+      if (checked) {
+        link.style.pointerEvents = 'auto';
+        link.style.opacity = '1';
+      } else {
+        link.style.pointerEvents = 'none';
+        link.style.opacity = '0.4';
+      }
+    }
+
+    // Share Menu
+    function shareMenu() {
+      const url = window.location.href;
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(url);
+      }
+      const toast = document.getElementById('toast');
+      toast.style.display = 'block';
+      setTimeout(() => { toast.style.display = 'none'; }, 3000);
+    }
+
+    // Owner Edit Mode
+    function openOwnerModal() {
+      document.getElementById('ownerModal').style.display = 'flex';
+      document.getElementById('passError').style.display = 'none';
+    }
+    function unlockOwnerMode() {
+      const val = document.getElementById('ownerPassInput').value;
+      if (val === 'annie2013') {
+        closeModal('ownerModal');
+        document.body.classList.add('editable-active');
+        document.querySelectorAll('.editable').forEach(el => {
+          el.setAttribute('contenteditable', 'true');
+        });
+        document.getElementById('downloadBtn').style.display = 'inline-flex';
+        document.getElementById('editNotice').style.display = 'block';
+      } else {
+        document.getElementById('passError').style.display = 'block';
+      }
+    }
+
+    function downloadUpdatedHTML() {
+      document.body.classList.remove('editable-active');
+      document.querySelectorAll('.editable').forEach(el => {
+        el.removeAttribute('contenteditable');
+      });
+      document.getElementById('downloadBtn').style.display = 'none';
+      document.getElementById('editNotice').style.display = 'none';
+      document.getElementById('deviceModal').style.display = 'flex';
+
+      const fullHTML = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      const blob = new Blob([fullHTML], { type: "text/html" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "index.html";
+      a.click();
+    }
+  </script>
+</body>
+</html>
